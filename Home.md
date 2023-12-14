@@ -1,8 +1,9 @@
-# Schémas
+# Topologie
 
 ## Schéma logique
 
-![image (1)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/f3782055-43e7-4b7f-9e6e-e48600d51fd2)
+![meditech logique](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/30a32591-5b86-4081-ad22-788c08e88c77)
+
 
 ## Schéma physique
 
