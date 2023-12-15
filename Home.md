@@ -2,7 +2,8 @@
 
 ## Schéma logique
 
-![meditech logique](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/30a32591-5b86-4081-ad22-788c08e88c77)
+![meditech logique](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/df73079a-79cf-42f3-88e8-7ae0191de985)
+
 
 ## Schéma physique
 
