@@ -2,12 +2,10 @@
 
 ## Schéma logique
 
-![meditech logique](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/df73079a-79cf-42f3-88e8-7ae0191de985)
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/3f936f90-bec7-46ba-9b27-f3fcd2318bbf)
 
 
 ## Schéma physique
-
-![image (2)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/be607d33-b52e-4d89-82ec-9fea413b84ba)
 
 ## Diagramme de flux de données
 
