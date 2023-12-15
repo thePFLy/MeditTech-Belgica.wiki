@@ -7,6 +7,8 @@
 
 ## Schéma physique
 
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/424077d9-4b36-4803-bfcc-f2976d1d1a03)
+
 ## Diagramme de flux de données
 
 ![diagramme_flux](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/3d3764a2-7b19-4654-bcfc-708cb8cef179)
