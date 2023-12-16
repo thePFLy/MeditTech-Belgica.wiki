@@ -13,11 +13,6 @@ différentes sécurités à mettre en place
 
 ## Topologie physique
 
-to do (Jonas). -> Une topologie logique détaillée permettant de définir, expliciter et situer les
-différentes sécurités à mettre en place
-
-## Topologie physique
-
 ![image (3)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/f607d3fe-5fb7-4f1c-809c-996d1241e020)
 
 
