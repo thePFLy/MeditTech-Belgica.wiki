@@ -13,7 +13,13 @@ différentes sécurités à mettre en place
 
 ## Topologie physique
 
-![290875616-424077d9-4b36-4803-bfcc-f2976d1d1a03](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/a7f65b85-204e-4c18-814f-32c109b6c425)
+to do (Jonas). -> Une topologie logique détaillée permettant de définir, expliciter et situer les
+différentes sécurités à mettre en place
+
+## Topologie physique
+
+![image (3)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/f607d3fe-5fb7-4f1c-809c-996d1241e020)
+
 
 ## Tableau des subnets
 
