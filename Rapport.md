@@ -98,10 +98,14 @@ L'entreprise Meditech Belgica souhaite externalisé le mail sur office365 sans d
 on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi ouvert pour autoriser le VPN depuis l'extérieur.
 
 ## Fichiers de configuration
+<details>
+<summary> Fichier FW1 </summary>
 
-### Fichier FW1
 ```
-|| OSPF ||
+!
+!OSPF
+!
+
 install package FRR
 enable ospf routing
 enable log adjancy 
@@ -114,14 +118,21 @@ ignore MTU
 
 set password 
 
+!
+! OPENVPN 
+!
 
-|| OPENVPN ||
 https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
 ```
+</details>
+<details>
+<summary> Fichier FW2 </summary>
 
-### Fichier FW2
 ```
-|| OSPF ||
+!
+!OSPF
+!
+
 install package FRR
 enable ospf routing
 enable log adjancy 
@@ -133,10 +144,163 @@ interfaces: area 0.0.0.0
 ignore MTU
 
 set password 
+!
+!OPENVPN
+!
 
-|| OPENVPN ||
 https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
 ```
+</details>
+<details>
+<summary> Fichier SWL3-LAN-01 </summary>
+
+```
+en 
+conf t
+line console 0
+logging synch
+exit
+hostname SWL3-LAN 
+
+ip routing
+
+int g0/0
+no switchport
+ip add 10.0.0.2 255.255.255.252
+no shut
+
+vlan 10
+name PROD
+
+vlan 20
+name IT
+
+vlan 30
+name MED
+
+int vlan 10
+ip address 10.1.10.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut
+
+int vlan 20
+ip address 10.1.20.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut
+
+int vlan 30
+ip address 10.1.30.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut 
+exit
+
+int g0/1
+no shut
+exit
+
+int g0/2
+no shut
+exit
+
+int g0/3
+no shut
+exit
+
+router ospf 1
+network 10.1.10.0 0.0.0.255 area 0
+network 10.1.20.0 0.0.0.255 area 0
+network 10.1.30.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+
+do copy run start
+```
+</details>
+<details>
+<summary> Fichier SW-LAN-01 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-01
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g0/1-3
+switchport mode access
+switchport access vlan 30
+exit
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 30
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 30
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 30
+
+int g0/1
+switchport mode access
+switchport access vlan 20
+description admn-IT
+
+int g0/2
+switchport mode access
+switchport access vlan 10
+description secretary-PROD
+
+int g0/3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/0
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Fichiers pour poste client LAN-01 </summary>
+
+```
+admin-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname admin-LAN-01
+
+--------------------------
+secretary-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname secretary-LAN-01
+
+--------------------------
+reception-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname reception-LAN-01
+````
+</details>
 
 ## Justification de la configuration
 
