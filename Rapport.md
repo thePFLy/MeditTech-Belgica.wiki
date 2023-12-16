@@ -99,7 +99,7 @@ on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi
 
 ## Fichiers de configuration
 <details>
-<summary> Fichier FW1 </summary>
+<summary> FW1 </summary>
 
 ```
 !
@@ -126,7 +126,7 @@ https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-open
 ```
 </details>
 <details>
-<summary> Fichier FW2 </summary>
+<summary> FW2 </summary>
 
 ```
 !
@@ -155,7 +155,7 @@ https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-open
 ### LAN [10.1.0.0/24]
 
 <details>
-<summary> Fichier SWL3-LAN-01 </summary>
+<summary> Configuration SWL3-LAN-01 </summary>
 
 ```
 en 
@@ -221,7 +221,7 @@ do copy run start
 ```
 </details>
 <details>
-<summary> Fichier SW-LAN-01 </summary>
+<summary> Configuration SW-LAN-01 </summary>
 
 ```
 en
@@ -277,7 +277,7 @@ do copy run start
 ```
 </details>
 <details>
-<summary> Fichier SW-LAN-02 </summary>
+<summary> Configuration SW-LAN-02 </summary>
 
 ```
 en
@@ -333,7 +333,7 @@ do copy run start
 ```
 </details>
 <details>
-<summary> Fichier SW-LAN-03 </summary>
+<summary> Configuration SW-LAN-03 </summary>
 
 ```
 en
@@ -391,7 +391,7 @@ do copy run start
 
 
 <details>
-<summary> Fichiers pour poste client LAN-01 </summary>
+<summary> Configuration pour poste client LAN-01 </summary>
 
 ```
 admin-LAN-01
@@ -419,7 +419,7 @@ iface eth0 inet dhcp
 ````
 </details>
 <details>
-<summary> Fichiers poste clients LAN-02 </summary>
+<summary> Configuration poste clients LAN-02 </summary>
 
 ```
 admin-LAN-02
@@ -439,7 +439,7 @@ iface eth0 inet dhcp
 ```
 </details>
 <details>
-<summary> Fichier pour poste clients LAN-03 </summary>
+<summary> Configuration pour poste clients LAN-03 </summary>
 
 ```
 medecin-LAN-01
