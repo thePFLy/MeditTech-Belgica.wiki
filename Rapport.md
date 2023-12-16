@@ -15,10 +15,6 @@ différentes sécurités à mettre en place
 
 ![290875616-424077d9-4b36-4803-bfcc-f2976d1d1a03](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/a7f65b85-204e-4c18-814f-32c109b6c425)
 
-## Diagramme de flux
-
-A améliorer / review
-
 ## Tableau des subnets
 
 Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 correspondent à un réseau entre deux machines.
@@ -549,7 +545,7 @@ iface eth0 inet dhcp
 ## aller plus loin
 
 ### Appareils d'imagerie médicales (scan, radio)
-Si on utilise ca on autorise les ports de ces machines connectées en local
+Les ports des machines d'imagerie médicale connectées en local doivent être autorisés pour permettre la communication des données générées par ces dispositifs. Cela garantit que les images médicales peuvent être transférées et consultées efficacement au sein du réseau.
 
 ### Imprimantes
 autoriser les ports des imprimantes si il y'avait
