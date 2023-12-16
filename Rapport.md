@@ -23,17 +23,17 @@ A améliorer / review
 
 Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 correspondent à un réseau entre deux machines.
 
-| Déscription | Subnet | Masque | plage DHCP |
-| --- | --- | --- | --- |
-| FW-01 / SWL3 LAN | 10.1.0.0 | 255.255.255.252 (/30) | / |
-| LAN | 10.1.0.0 | 255.255.255.0 (/24) | / |
-| VLAN PROD (10) | 10.1.10.0 | 255.255.255.0 (/24) | .50 -> .99 |
-| VLAN IT (20) | 10.1.20.0 | 255.255.255.0 (/24) | .50 -> .99 |
-| VLAN MED (30) | 10.1.30.0 | 255.255.255.0 (/24) | .50 -> .99 |
-| TRUSTED | 10.10.1.0 | 255.255.255.248 (/29) | / |
-| FW-01 / FW-02 | 10.0.0.4 | 255.255.255.252 (/30) | / |
-| DMZ | 10.20.0.0 | 255.255.255.0 (/24) | / |
-| WIFI | 10.30.0.0 | 255.255.255.0 (/24) | .2 -> .254 |
+| Déscription | Subnet | Masque | Passerelle par défaut |plage DHCP |
+| --- | --- | --- | --- | --- |
+| FW-01 / SWL3 LAN | 10.1.0.0 | /30 | / |/ |
+| LAN | 10.1.0.0 | /24 | / | / |
+| VLAN PROD (10) | 10.1.10.0 | /24 | .1 | .50 -> .99 |
+| VLAN IT (20) | 10.1.20.0 | /24 | .1 |.50 -> .99 |
+| VLAN MED (30) | 10.1.30.0 | /24 | .1 | .50 -> .99 |
+| TRUSTED | 10.10.1.0 | /29 | .1 | / |
+| FW-01 / FW-02 | 10.0.0.4 | /30 | / | / |
+| DMZ | 10.20.0.0 | /24 | .1 |/ |
+| WIFI | 10.30.0.0 | /24 | .1 | .2 -> .254 |
 
 
 ## Justification de la topologie
