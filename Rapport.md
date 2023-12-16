@@ -539,12 +539,13 @@ LAN
 
 Un lease time d'une journée est plus adapté pour notre LAN. Nous sommes dotés d'un nombre stable et prévisible d'appareils. Cela peut également améliorer les performances et la fiabilité du réseau, car elle minimise les risques de conflits d'adresses IP ou de modifications susceptibles de perturber la communication entre les appareils. De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau, car elle nécessite moins d'intervention et de maintenance de la part du serveur DHCP.
 
+Pour se protéger du DHCP flooding, nous configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir.
+
+Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone.
 
 DMZ
 
 Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
-
-
 
 ### Configuration DNS
 
