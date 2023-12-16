@@ -549,10 +549,13 @@ iface eth0 inet dhcp
 ## aller plus loin
 
 ### Appareils d'imagerie médicales (scan, radio)
+Si on utilise ca on autorise les ports de ces machines connectées en local
 
 ### Imprimantes
+autoriser les ports des imprimantes si il y'avait
 
 ### Lien 4G au niveau du Firewall
+au cas ou ISP -> dead -> on passe sur la 4G
 
 ## Conclusion
 
