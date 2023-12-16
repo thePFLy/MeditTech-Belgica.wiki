@@ -208,12 +208,14 @@ exit
 int g0/3
 no shut
 exit
-
 router ospf 1
 network 10.1.10.0 0.0.0.255 area 0
 network 10.1.20.0 0.0.0.255 area 0
 network 10.1.30.0 0.0.0.255 area 0
 network 10.0.0.0 0.0.0.3 area 0
+passive-interface g0/1
+passive-interface g0/2
+passive-interface g0/3
 
 do copy run start
 ```
@@ -236,23 +238,21 @@ name IT
 vlan 30
 name MED
 
-int range g0/1-3
-switchport mode access
-switchport access vlan 30
-exit
-
 int range g1/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 exit
 
 int range g2/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 
 int range g3/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 
 int g0/1
 switchport mode access
@@ -313,7 +313,7 @@ conf t
 line console 0
 logging synch
 exit
-hostname SW-LAN-02
+hostname SW-LAN-01
 
 vlan 10
 name PROD
@@ -322,34 +322,39 @@ name IT
 vlan 30
 name MED
 
-int range g0/1-3
-switchport mode access
-switchport access vlan 30
-
 int range g1/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
+exit
 
 int range g2/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 
 int range g3/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 
 int g0/1
 switchport mode access
 switchport access vlan 10
-description secretariy-PROD
+description secretary-PROD
 
 int g0/2
 switchport mode access
 switchport access vlan 20
 description admin-IT
 
+int g0/3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
 int g0/0
-switchport trunk encapsulation dot1q
+switchport trunk encapsulation dot1Q
 switchport mode trunk
 
 do copy run start
@@ -393,28 +398,21 @@ name IT
 vlan 30
 name MED
 
-int range g0/1-3
-switchport mode access
-switchport access vlan 30
-exit
-
 int range g1/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 exit
 
 int range g2/0-3
 switchport mode access
-switchport access vlan 30
+switchport access vlan 10
+description reception-PROD
 
 int range g3/0-3
 switchport mode access
-switchport access vlan 30
-
-int g0/0
-switchport mode access
-switchport access vlan 30
-description medecin-MED
+switchport access vlan 10
+description reception-PROD
 
 int g0/1
 switchport mode access
@@ -423,10 +421,15 @@ description medecin-MED
 
 int g0/2
 switchport mode access
-switchport access vlan 30
+switchport access vlan 20
 description medecin-MED
 
 int g0/3
+switchport mode access
+switchport access vlan 10
+description medecin-MED
+
+int g0/0
 switchport trunk encapsulation dot1Q
 switchport mode trunk
 
