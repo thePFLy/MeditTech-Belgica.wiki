@@ -39,11 +39,11 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 ## Justification de la topologie
 
 ### FIREWALL
-Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du LAN vers les serveurs ou l'interface LAN du FW-01. Il est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant donc des machines tel que une machine introduite dans le réseau interne ou même un attaquants en interne filtrant le trafic entrant et sortant et en n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la TRUSTED et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'AD contenant des fichiers sensibles tel que le dossier médicaux des patients.
+Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01. Il est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant donc des machines tel que une machine introduite dans le réseau interne ou même un attaquants en interne filtrant le trafic entrant et sortant et en n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la *TRUSTED* et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'*AD* contenant des fichiers sensibles tel que le dossier médicaux des patients.
 
 Un deuxieme firewall qui va jouer un rôle important car il gère l'accès depuis l'exterieur est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
 
-Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la TRUSTED zone et de la LAN. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
+Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la *TRUSTED* zone et de la *LAN*. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
 Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
 
 Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant donné du nombre de machines et de serveurs dans le réseau. Cependant, le fait que l'entreprise veuille prioriser la sécurité de l'infrastructure car les données sensibles tel que les dossiers médicaux des patient sont un élément important à sécuriser, nous a convaincu d'ajouter un deuxième firewall. De plus la gestion et donc l'évolutivitée est plus simple a gérer avec cette topologie. 
@@ -51,10 +51,39 @@ Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant
 Dernièrement, plus de firewall serait totalement inutile et overkill point de vue sécuritée et prix de l'infrastrucure. Le fait d'avoir trop de firewall pourrait ausi impacter les performances
 
 ### LAN
+Dans la zone *LAN* il y'a:
+- 2 PC administrateurs pour gérer l'infrastructure
+- 2 PC pour la réception et 2 PC pour le secrétariat
+- 3 PC pour les 3 médecins actuels
+Nous avons prévus l'ajout de PC avec une plage d'adresse IP assez grande. Lors de l'ajout d'un PC il sera automatiquement ajouté en tant que PC secrétariat/réception. 
+
+Pour cela:
+
+Nous avons séparés notre *LAN* en différents *VLANS*:
+- **VLAN 10**: *PROD* (secrétariat/réception)
+- **VLAN 20**: *IT* (admins)
+- **VLAN 30**: *MED* (medecins)
+
+Le but de cet agencement est encore une fois la sécurité et la flexibilité. Les PC des médecins devront avoir accès à l'AD et les autres seront bloqués par le firewall, c'est la raison principale de leur séparation. 
+
+Les administrateurs ont quant à eux accès aux différents équipements réseaux tel que les switch firewall et routeurs (en *SSH* ou *HTTPS* pour les *PFSENSE*).
 
 ### TRUSTED
+La *TRUSTED* zone se trouve logiquement séparée du *LAN* et de la *DMZ*. Au niveau des serveur, après réflexion, nous avons installé 1 seul serveur qui gère le *DNS*, le *DHCP* et les dossiers médicaux car:
+
+1. les différents rôles de ce serveur (*dns, dhcp, ad*) pourront être sécurisé en autorisant que les machines du LAN à accéder au DNS et DHCP. Les dossiers médicaux ne seront accessible que par le PC du VLAN 30 (MED) et les médecins qui se connecteront à distance à l'aide du VPN.
+
+2. Les performances demandées sont suffisante pour l'entreprise.
+
+3. Avoir deux machines ne règlerait pas le problème d'une potentielle panne.
+
+4. L'entreprise souhaitait regrouper DNS et DHCP dans un même serveur. Il y a donc eu possibilité d'ajouter un serveur de fichier.
+
+Le serveur web se trouve dans la *DMZ* et non dans la *TRUSTED*, pour cause, les patients doivent accéder au site web depuis l'extérieur et prendre rendez-vous via celui-ci. Il est donc préférable de ne pas le placer dans cette zone.
 
 ### DMZ
+Deux serveurs sont présents dans cette zone: le serveur web et la base de donnée.
+Ceux-ci permettront que les clients prennent rendez-vous depuis l’extérieur ou du réseau *WIFI*. La base de donné est du **postgresql** et expose le port 5432, le serveur WEB est sous **nginx** (performance, stabilité) et expose les ports 80-8080-443. 
 
 ### WIFI
 Nous avons décidé de séparer physiquement le réseau invité de la TRUSTED zone et du LAN de l'entreprise pour empêcher des accès non autorisé aux ressources internes grâce au firewall et à l'emplacement du wifi. En plus de ça depuis le wifi via des règles du FW-02 nous autorisons seulement l'accès au web de la DMZ. 
