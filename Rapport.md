@@ -543,9 +543,12 @@ Pour se protéger du DHCP flooding, nous configurons sur notre serveur Windows, 
 
 Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone.
 
+
 DMZ
 
 Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
+
+Nous n'avons pas besoin de configurer des mesures contre le dhcp snooping car aucun serveur dhcp malveillant ne peut s'introduire dans la LAN grâce aux règles de FW et le 2e Pfsense fournit lui-même les adresses dhcp aux clients wifi, aucune autre interface à craindre
 
 ### Configuration DNS
 
