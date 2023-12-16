@@ -113,7 +113,7 @@ on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi
 
 ### Configuration de l'AD
 
-### Ports utilisés
+### Ports
 
 
 ## aller plus loin
