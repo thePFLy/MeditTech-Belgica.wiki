@@ -467,8 +467,44 @@ iface eth0 inet dhcp
 ```
 </details>
 
-### WAN [10.20.0.0/24]
+### TRUSTED [10.10.0.0/24]
 
+<details>
+<summary> DHCP </summary>
+
+```
+Configuration:
+Default gateway en .1
+DNS en 10.10.0.2
+- vlan 10: 
+name PROD, 10.1.10.50 -> .99
+- vlan 20: 
+name IT, 10.1.20.50 -> .99
+- vlan 30: 
+name MED, 10.1.30.50 -> .99
+
+Lease-Time -> 24h
+```
+</details>
+
+<details>
+<summary> DNS</summary>
+
+```
+Configuration:
+FORWARD:
+www -> serveur web
+api -> serveur database
+REVERSE:
+
+```
+</details>
+
+### DMZ [10.20.0.0/24]
+
+
+
+### WIFI [10.30.0.0/24]
 
 ## Justification de la configuration
 
