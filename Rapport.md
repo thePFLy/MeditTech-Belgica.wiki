@@ -390,18 +390,7 @@ do copy run start
 </details>
 
 
-<details>
-<summary> Configuration pour poste client LAN-01 </summary>
-
-```
-admin-LAN-01
---------------------------
-# DHCP config for eth0
-auto eth0
-iface eth0 inet dhcp
-	hostname admin-LAN-01
-
---------------------------
+ --
 secretary-LAN-01
 --------------------------
 # DHCP config for eth0
@@ -501,10 +490,45 @@ REVERSE:
 </details>
 
 ### DMZ [10.20.0.0/24]
+<details>
+<summary> DB-DMZ </summary>
 
+```
+# eth0
+auto eth0
+iface eth0 inet static
+	address 10.20.0.2 
+        netmask 255.255.255.0
+        gateway 10.20.0.1
+````
+</details>
+
+<details>
+<summary> WEB-DMZ </summary>
+
+```
+# eth0
+auto eth0
+iface eth0 inet static
+	address 10.20.0.3
+        netmask 255.255.255.0
+        gateway 10.20.0.1
+````
+</details>
 
 
 ### WIFI [10.30.0.0/24]
+
+<details>
+<summary> WIFI-USER-01</summary>
+
+```
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname wifi-USER-01
+````
+</details>
 
 ## Justification de la configuration
 
