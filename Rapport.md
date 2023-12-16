@@ -39,6 +39,12 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 ## Justification de la topologie
 
 ### FIREWALL
+Les serveur de la zone DMZ doivent être accessibles pour les utilisateurs externes à l'entreprise. Le premier firewall est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant d'Internet et de la DMZ filtrant le trafic entrant et sortant et en n'autorisant que le trafic autorisé vers les serveurs hébergeant les services de la TRUSTED contenant des fichiers sensibles tel que le dossier médicaux des patients.
+
+Un deuxieme firewall est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée.
+
+Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la TRUSTED zone et de la LAN. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
+Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
 
 ### LAN
 
