@@ -99,6 +99,45 @@ on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi
 
 ## Fichiers de configuration
 
+### Fichier FW1
+```
+|| OSPF ||
+install package FRR
+enable ospf routing
+enable log adjancy 
+router id 1.1.1.1
+default area 0.0.0.0
+enable redistribuate connected network
+
+interfaces: area 0.0.0.0
+ignore MTU
+
+set password 
+
+
+|| OPENVPN ||
+https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
+```
+
+### Fichier FW2
+```
+|| OSPF ||
+install package FRR
+enable ospf routing
+enable log adjancy 
+router id 4.4.4.4
+default area 0.0.0.0
+enable redistribuate connected network
+
+interfaces: area 0.0.0.0
+ignore MTU
+
+set password 
+
+|| OPENVPN ||
+https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
+```
+
 ## Justification de la configuration
 
 ### Règles firewall
