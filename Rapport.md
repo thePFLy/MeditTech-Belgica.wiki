@@ -277,34 +277,6 @@ do copy run start
 ```
 </details>
 <details>
-<summary> Fichiers pour poste client LAN-01 </summary>
-
-```
-admin-LAN-01
---------------------------
-# DHCP config for eth0
-auto eth0
-iface eth0 inet dhcp
-	hostname admin-LAN-01
-
---------------------------
-secretary-LAN-01
---------------------------
-# DHCP config for eth0
-auto eth0
-iface eth0 inet dhcp
-	hostname secretary-LAN-01
-
---------------------------
-reception-LAN-01
---------------------------
-# DHCP config for eth0
-auto eth0
-iface eth0 inet dhcp
-	hostname reception-LAN-01
-````
-</details>
-<details>
 <summary> Fichier SW-LAN-02 </summary>
 
 ```
@@ -313,7 +285,7 @@ conf t
 line console 0
 logging synch
 exit
-hostname SW-LAN-01
+hostname SW-LAN-02
 
 vlan 10
 name PROD
@@ -359,6 +331,92 @@ switchport mode trunk
 
 do copy run start
 ```
+</details>
+<details>
+<summary> Fichier SW-LAN-03 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-03
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/1
+switchport mode access
+switchport access vlan 30
+description medecin-MED
+
+int g0/2
+switchport mode access
+switchport access vlan 20
+description medecin-MED
+
+int g0/3
+switchport mode access
+switchport access vlan 10
+description medecin-MED
+
+int g0/0
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+
+
+<details>
+<summary> Fichiers pour poste client LAN-01 </summary>
+
+```
+admin-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname admin-LAN-01
+
+--------------------------
+secretary-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname secretary-LAN-01
+
+--------------------------
+reception-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname reception-LAN-01
+````
 </details>
 <details>
 <summary> Fichiers poste clients LAN-02 </summary>
