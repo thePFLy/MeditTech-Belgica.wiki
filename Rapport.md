@@ -151,6 +151,9 @@ set password
 https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
 ```
 </details>
+
+### LAN [10.1.0.0/24]
+
 <details>
 <summary> Fichier SWL3-LAN-01 </summary>
 
@@ -301,6 +304,166 @@ iface eth0 inet dhcp
 	hostname reception-LAN-01
 ````
 </details>
+<details>
+<summary> Fichier SW-LAN-02 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-02
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g0/1-3
+switchport mode access
+switchport access vlan 30
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 30
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 30
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 30
+
+int g0/1
+switchport mode access
+switchport access vlan 10
+description secretariy-PROD
+
+int g0/2
+switchport mode access
+switchport access vlan 20
+description admin-IT
+
+int g0/0
+switchport trunk encapsulation dot1q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Fichiers poste clients LAN-02 </summary>
+
+```
+admin-LAN-02
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname admin-LAN-02
+
+--------------------------
+secretary-LAN-02
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname secretary-LAN-02
+```
+</details>
+<details>
+<summary> Fichier SW-LAN-03 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-03
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g0/1-3
+switchport mode access
+switchport access vlan 30
+exit
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 30
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 30
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 30
+
+int g0/0
+switchport mode access
+switchport access vlan 30
+description medecin-MED
+
+int g0/1
+switchport mode access
+switchport access vlan 30
+description medecin-MED
+
+int g0/2
+switchport mode access
+switchport access vlan 30
+description medecin-MED
+
+int g0/3
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Fichier poste client LAN-03 </summary>
+
+```
+medecin-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-01
+
+--------------------------
+medecin-LAN-02 
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-02
+
+--------------------------
+medecin-LAN-03
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-03
+```
+</details>
+
+### WAN [10.20.0.0/24]
+
 
 ## Justification de la configuration
 
