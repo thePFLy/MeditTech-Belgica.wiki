@@ -388,9 +388,7 @@ switchport mode trunk
 do copy run start
 ```
 </details>
-
-
- --
+<summary> Configuration poste clients LAN-01 </summary>
 secretary-LAN-01
 --------------------------
 # DHCP config for eth0
