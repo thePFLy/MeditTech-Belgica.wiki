@@ -388,6 +388,7 @@ switchport mode trunk
 do copy run start
 ```
 </details>
+<details>
 <summary> Configuration poste clients LAN-01 </summary>
 secretary-LAN-01
 --------------------------
