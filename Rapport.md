@@ -63,7 +63,7 @@ Nous avons décidé de séparer physiquement le réseau invité de la TRUSTED zo
 La place du VPN est définie sur le FW-01 pour des raisons logiques de sécurité et d'accès. Le vpn sera accessible par les médecins via openVPN quand ils sont en déplacement. Les médecins doivent pouvoir accéder à l'AD pour consulter les dossiers médicaux à distance, ils ont donc accès à la TRUSTED zone via un port personnalisé par sécurité.
 
 ### MAIL
-L'entreprise Meditech Belgica souhaite externalisé le mail sur office365 sans doute par facilité pour les utilisateurs et les admins. De ce fait, pas besoin de serveur mail interne/externe, le point à configurer serait d'un point de vue utilisateur la configuration de la sécurité des boites mail office365.
+L'entreprise Meditech Belgica souhaite externalisé le mail sur office365 sans doute par facilité pour les utilisateurs et les admins. De ce fait, pas besoin de serveur mail interne/externe. Les ports d'envoi et de réception des mails doivent tout de même être ouvert au niveau des firewall.
 
 ### NAT
 
