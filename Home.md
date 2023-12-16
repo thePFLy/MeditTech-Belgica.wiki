@@ -1,1 +1,576 @@
-wiki
+## Membres du groupe
+
+- Dourov Maxime
+- Gendebien Jonas
+- Meire Julien
+- Moers Simon
+- Montalto Logan
+
+## Topologie (schéma logique)
+
+to do (Jonas). -> Une topologie logique détaillée permettant de définir, expliciter et situer les
+différentes sécurités à mettre en place
+
+## Topologie physique
+
+![image (3)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/f607d3fe-5fb7-4f1c-809c-996d1241e020)
+
+
+## Tableau des subnets
+
+Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 correspondent à un réseau entre deux machines.
+
+| Déscription | Subnet | Masque | Passerelle par défaut |plage DHCP |
+| --- | --- | --- | --- | --- |
+| FW-01 / SWL3 LAN | 10.1.0.0 | /30 | / |/ |
+| VLAN PROD (10) | 10.1.10.0 | /24 | .1 | .50 -> .99 |
+| VLAN IT (20) | 10.1.20.0 | /24 | .1 |.50 -> .99 |
+| VLAN MED (30) | 10.1.30.0 | /24 | .1 | .50 -> .99 |
+| TRUSTED | 10.10.1.0 | /29 | .1 | / |
+| FW-01 / FW-02 | 10.0.0.4 | /30 | / | / |
+| DMZ | 10.20.0.0 | /24 | .1 |/ |
+| WIFI | 10.30.0.0 | /24 | .1 | .2 -> .254 |
+
+
+## Justification de la topologie
+
+### FIREWALL
+Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01. Il est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant donc des machines tel que une machine introduite dans le réseau interne ou même un attaquants en interne filtrant le trafic entrant et sortant et en n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la *TRUSTED* et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'*AD* contenant des fichiers sensibles tel que le dossier médicaux des patients.
+
+Un deuxieme firewall qui va jouer un rôle important car il gère l'accès depuis l'exterieur est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
+
+Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la *TRUSTED* zone et de la *LAN*. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
+Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
+
+Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant donné du nombre de machines et de serveurs dans le réseau. Cependant, le fait que l'entreprise veuille prioriser la sécurité de l'infrastructure car les données sensibles tel que les dossiers médicaux des patient sont un élément important à sécuriser, nous a convaincu d'ajouter un deuxième firewall. De plus la gestion et donc l'évolutivitée est plus simple a gérer avec cette topologie. 
+
+Dernièrement, plus de firewall serait totalement inutile et overkill point de vue sécuritée et prix de l'infrastrucure. Le fait d'avoir trop de firewall pourrait ausi impacter les performances
+
+### LAN
+Dans la zone *LAN* il y'a:
+- 2 PC administrateurs pour gérer l'infrastructure
+- 2 PC pour la réception et 2 PC pour le secrétariat
+- 3 PC pour les 3 médecins actuels
+Nous avons prévus l'ajout de PC avec une plage d'adresse IP assez grande. Lors de l'ajout d'un PC il sera automatiquement ajouté en tant que PC secrétariat/réception. 
+
+Pour cela:
+
+Nous avons séparés notre *LAN* en différents *VLANS*:
+- **VLAN 10**: *PROD* (secrétariat/réception)
+- **VLAN 20**: *IT* (admins)
+- **VLAN 30**: *MED* (medecins)
+
+Le but de cet agencement est encore une fois la sécurité et la flexibilité. Les PC des médecins devront avoir accès à l'AD et les autres seront bloqués par le firewall, c'est la raison principale de leur séparation. 
+
+Les administrateurs ont quant à eux accès aux différents équipements réseaux tel que les switch firewall et routeurs (en *SSH* ou *HTTPS* pour les *PFSENSE*).
+
+### TRUSTED
+La *TRUSTED* zone se trouve logiquement séparée du *LAN* et de la *DMZ*. Au niveau des serveur, après réflexion, nous avons installé 1 seul serveur qui gère le *DNS*, le *DHCP* et les dossiers médicaux car:
+
+1. les différents rôles de ce serveur (*dns, dhcp, ad*) pourront être sécurisé en autorisant que les machines du LAN à accéder au DNS et DHCP. Les dossiers médicaux ne seront accessible que par le PC du VLAN 30 (MED) et les médecins qui se connecteront à distance à l'aide du VPN.
+
+2. Les performances demandées sont suffisante pour l'entreprise.
+
+3. Avoir deux machines ne règlerait pas le problème d'une potentielle panne.
+
+4. L'entreprise souhaitait regrouper DNS et DHCP dans un même serveur. Il y a donc eu possibilité d'ajouter un serveur de fichier.
+
+Le serveur web se trouve dans la *DMZ* et non dans la *TRUSTED*, pour cause, les patients doivent accéder au site web depuis l'extérieur et prendre rendez-vous via celui-ci. Il est donc préférable de ne pas le placer dans cette zone.
+
+### DMZ
+Deux serveurs sont présents dans cette zone: le serveur web et la base de donnée.
+Ceux-ci permettront que les clients prennent rendez-vous depuis l’extérieur ou du réseau *WIFI*. La base de donné est du **postgresql** et expose le port 5432, le serveur WEB est sous **nginx** (performance, stabilité) et expose les ports 80-8080-443. 
+
+### WIFI
+Nous avons décidé de séparer physiquement le réseau invité de la TRUSTED zone et du LAN de l'entreprise pour empêcher des accès non autorisé aux ressources internes grâce au firewall et à l'emplacement du wifi. En plus de ça depuis le wifi via des règles du FW-02 nous autorisons seulement l'accès au web de la DMZ. 
+
+### VPN
+La place du VPN est définie sur le FW-01 pour des raisons logiques de sécurité et d'accès. Le vpn sera accessible par les médecins via openVPN quand ils sont en déplacement. Les médecins doivent pouvoir accéder à l'AD pour consulter les dossiers médicaux à distance, ils ont donc accès à la TRUSTED zone via un port personnalisé par sécurité.
+
+### MAIL
+L'entreprise Meditech Belgica souhaite externalisé le mail sur office365 sans doute par facilité pour les utilisateurs et les admins. De ce fait, pas besoin de serveur mail interne/externe. Les ports d'envoi et de réception des mails doivent tout de même être ouvert au niveau des firewall.
+
+### NAT
+on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi ouvert pour autoriser le VPN depuis l'extérieur.
+
+## Fichiers de configuration
+<details>
+<summary> FW1 </summary>
+
+```
+!
+!OSPF
+!
+
+install package FRR
+enable ospf routing
+enable log adjancy 
+router id 1.1.1.1
+default area 0.0.0.0
+enable redistribuate connected network
+
+interfaces: area 0.0.0.0
+ignore MTU
+
+set password 
+
+!
+! OPENVPN 
+!
+
+https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
+```
+</details>
+<details>
+<summary> FW2 </summary>
+
+```
+!
+!OSPF
+!
+
+install package FRR
+enable ospf routing
+enable log adjancy 
+router id 4.4.4.4
+default area 0.0.0.0
+enable redistribuate connected network
+
+interfaces: area 0.0.0.0
+ignore MTU
+
+set password 
+!
+!OPENVPN
+!
+
+https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
+```
+</details>
+
+### LAN [10.1.0.0/24]
+
+<details>
+<summary> Configuration SWL3-LAN-01 </summary>
+
+```
+en 
+conf t
+line console 0
+logging synch
+exit
+hostname SWL3-LAN 
+
+ip routing
+
+int g0/0
+no switchport
+ip add 10.0.0.2 255.255.255.252
+no shut
+
+vlan 10
+name PROD
+
+vlan 20
+name IT
+
+vlan 30
+name MED
+
+int vlan 10
+ip address 10.1.10.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut
+
+int vlan 20
+ip address 10.1.20.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut
+
+int vlan 30
+ip address 10.1.30.1 255.255.255.0
+ip helper-address 10.10.1.2
+no shut 
+exit
+
+int g0/1
+no shut
+exit
+
+int g0/2
+no shut
+exit
+
+int g0/3
+no shut
+exit
+router ospf 1
+network 10.1.10.0 0.0.0.255 area 0
+network 10.1.20.0 0.0.0.255 area 0
+network 10.1.30.0 0.0.0.255 area 0
+network 10.0.0.0 0.0.0.3 area 0
+passive-interface g0/1
+passive-interface g0/2
+passive-interface g0/3
+
+do copy run start
+```
+</details>
+<details>
+<summary> Configuration SW-LAN-01 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-01
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/1
+switchport mode access
+switchport access vlan 20
+description admn-IT
+
+int g0/2
+switchport mode access
+switchport access vlan 10
+description secretary-PROD
+
+int g0/3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/0
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Configuration SW-LAN-02 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-02
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/1
+switchport mode access
+switchport access vlan 10
+description secretary-PROD
+
+int g0/2
+switchport mode access
+switchport access vlan 20
+description admin-IT
+
+int g0/3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/0
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Configuration SW-LAN-03 </summary>
+
+```
+en
+conf t
+line console 0
+logging synch
+exit
+hostname SW-LAN-03
+
+vlan 10
+name PROD
+vlan 20
+name IT
+vlan 30
+name MED
+
+int range g1/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+exit
+
+int range g2/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int range g3/0-3
+switchport mode access
+switchport access vlan 10
+description reception-PROD
+
+int g0/1
+switchport mode access
+switchport access vlan 30
+description medecin-MED
+
+int g0/2
+switchport mode access
+switchport access vlan 20
+description medecin-MED
+
+int g0/3
+switchport mode access
+switchport access vlan 10
+description medecin-MED
+
+int g0/0
+switchport trunk encapsulation dot1Q
+switchport mode trunk
+
+do copy run start
+```
+</details>
+<details>
+<summary> Configuration poste clients LAN-01 </summary>
+
+```
+secretary-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname secretary-LAN-01
+
+--------------------------
+reception-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname reception-LAN-01
+````
+</details>
+
+<details>
+<summary> Configuration poste clients LAN-02 </summary>
+
+```
+admin-LAN-02
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname admin-LAN-02
+
+--------------------------
+secretary-LAN-02
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname secretary-LAN-02
+```
+</details>
+<details>
+<summary> Configuration pour poste clients LAN-03 </summary>
+
+```
+medecin-LAN-01
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-01
+
+--------------------------
+medecin-LAN-02 
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-02
+
+--------------------------
+medecin-LAN-03
+--------------------------
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname medecin-LAN-03
+```
+</details>
+
+### TRUSTED [10.10.0.0/24]
+
+<details>
+<summary> DHCP </summary>
+
+```
+Configuration:
+Default gateway en .1
+DNS en 10.10.0.2
+- vlan 10: 
+name PROD, 10.1.10.50 -> .99
+- vlan 20: 
+name IT, 10.1.20.50 -> .99
+- vlan 30: 
+name MED, 10.1.30.50 -> .99
+
+Lease-Time -> 24h
+```
+</details>
+<details>
+<summary> DNS</summary>
+
+```
+Configuration:
+FORWARD:
+www -> serveur web
+api -> serveur database
+REVERSE:
+
+```
+</details>
+
+### DMZ [10.20.0.0/24]
+
+<details>
+<summary> DB-DMZ </summary>
+
+```
+# eth0
+auto eth0
+iface eth0 inet static
+	address 10.20.0.2 
+        netmask 255.255.255.0
+        gateway 10.20.0.1
+````
+</details>
+<details>
+<summary> WEB-DMZ </summary>
+
+```
+# eth0
+auto eth0
+iface eth0 inet static
+	address 10.20.0.3
+        netmask 255.255.255.0
+        gateway 10.20.0.1
+````
+</details>
+
+
+### WIFI [10.30.0.0/24]
+
+<details>
+<summary> WIFI-USER-01</summary>
+
+```
+# DHCP config for eth0
+auto eth0
+iface eth0 inet dhcp
+	hostname wifi-USER-01
+````
+</details>
+
+## Justification de la configuration
+
+### Règles firewall
+
+### Configuration VPN
+
+### Configuration du DHCP
+
+LAN
+
+Un lease time d'une journée est plus adapté pour notre LAN. Nous sommes dotés d'un nombre stable et prévisible d'appareils. Cela peut également améliorer les performances et la fiabilité du réseau, car elle minimise les risques de conflits d'adresses IP ou de modifications susceptibles de perturber la communication entre les appareils. De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau, car elle nécessite moins d'intervention et de maintenance de la part du serveur DHCP.
+
+Pour se protéger du DHCP flooding, nous configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir.
+
+Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone.
+
+
+DMZ
+
+Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
+
+Nous n'avons pas besoin de configurer des mesures contre le dhcp snooping car aucun serveur dhcp malveillant ne peut s'introduire dans la LAN grâce aux règles de FW et le 2e Pfsense fournit lui-même les adresses dhcp aux clients wifi, aucune autre interface à craindre.
+
+De ce fait, nous n'avons pas besoin non plus de configurer Dynamic arc inspection.
+
+### Configuration DNS
+
+### Configuration de l'AD
+
+### Ports
+
+
+## aller plus loin
+
+### Appareils d'imagerie médicales (scan, radio)
+Si on avait besoin d'installer ce genres d'appareil, un VLAN serait ajouté pour ce matériel. Les ports des machines d'imagerie médicale connectées en local devraient être autorisés pour permettre la communication des données générées par ces dispositifs. 
+
+### Imprimantes
+Dans le cas ou des imprimantes sont ajoutées par la suite elles seraient dans le VLAN 10 (PROD).
+
+### Lien 4G au niveau du Firewall
+Si l'on veut aller plus loin, en cas de défaillance de l'ISP, la connexion Internet pourrait basculer sur une connexion 4G en utilisant le firewall. Cette redondance garantit la disponibilité continue des services, ce qui donc permettrait aux utilisateurs de rester connectés même en cas de panne de l'ISP.
+
+
+## Conclusion
+
+Une conclusion qui précise, entre autres, le rôle de chacun dans le travail.
