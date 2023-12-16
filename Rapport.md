@@ -22,7 +22,6 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 | Déscription | Subnet | Masque | Passerelle par défaut |plage DHCP |
 | --- | --- | --- | --- | --- |
 | FW-01 / SWL3 LAN | 10.1.0.0 | /30 | / |/ |
-| LAN | 10.1.0.0 | /24 | / | / |
 | VLAN PROD (10) | 10.1.10.0 | /24 | .1 | .50 -> .99 |
 | VLAN IT (20) | 10.1.20.0 | /24 | .1 |.50 -> .99 |
 | VLAN MED (30) | 10.1.30.0 | /24 | .1 | .50 -> .99 |
@@ -386,6 +385,7 @@ do copy run start
 </details>
 <details>
 <summary> Configuration poste clients LAN-01 </summary>
+
 secretary-LAN-01
 --------------------------
 # DHCP config for eth0
@@ -402,6 +402,7 @@ iface eth0 inet dhcp
 	hostname reception-LAN-01
 ````
 </details>
+
 <details>
 <summary> Configuration poste clients LAN-02 </summary>
 
@@ -422,6 +423,7 @@ iface eth0 inet dhcp
 	hostname secretary-LAN-02
 ```
 </details>
+
 <details>
 <summary> Configuration pour poste clients LAN-03 </summary>
 
