@@ -29,6 +29,7 @@ A améliorer / review
 ### DMZ
 
 ### WIFI
+Nous avons décidé de séparer physiquement le réseau invité de la TRUSTED zone et du LAN de l'entreprise pour empêcher des accès non autorisé aux ressources internes grâce au firewall et à l'emplacement du wifi. 
 
 ### VPN
 
