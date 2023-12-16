@@ -545,13 +545,14 @@ iface eth0 inet dhcp
 ## aller plus loin
 
 ### Appareils d'imagerie médicales (scan, radio)
-Les ports des machines d'imagerie médicale connectées en local doivent être autorisés pour permettre la communication des données générées par ces dispositifs. Cela garantit que les images médicales peuvent être transférées et consultées efficacement au sein du réseau.
+Si on avait besoin d'installer ce genres d'appareil, un VLAN serait ajouté pour ce matériel. Les ports des machines d'imagerie médicale connectées en local devraient être autorisés pour permettre la communication des données générées par ces dispositifs. 
 
 ### Imprimantes
-autoriser les ports des imprimantes si il y'avait
+Dans le cas ou des imprimantes sont ajoutées par la suite elles seraient dans le VLAN 10 (PROD).
 
 ### Lien 4G au niveau du Firewall
-au cas ou ISP -> dead -> on passe sur la 4G
+Si l'on veut aller plus loin, en cas de défaillance de l'ISP, la connexion Internet pourrait basculer sur une connexion 4G en utilisant le firewall. Cette redondance garantit la disponibilité continue des services, ce qui donc permettrait aux utilisateurs de rester connectés même en cas de panne de l'ISP.
+
 
 ## Conclusion
 
