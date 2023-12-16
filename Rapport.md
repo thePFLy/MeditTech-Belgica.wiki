@@ -39,12 +39,16 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 ## Justification de la topologie
 
 ### FIREWALL
-Les serveur de la zone DMZ doivent être accessibles pour les utilisateurs externes à l'entreprise. Le premier firewall est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant d'Internet et de la DMZ filtrant le trafic entrant et sortant et en n'autorisant que le trafic autorisé vers les serveurs hébergeant les services de la TRUSTED contenant des fichiers sensibles tel que le dossier médicaux des patients.
+Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du LAN vers les serveurs ou l'interface LAN du FW-01. Il est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant donc des machines tel que une machine introduite dans le réseau interne ou même un attaquants en interne filtrant le trafic entrant et sortant et en n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la TRUSTED et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'AD contenant des fichiers sensibles tel que le dossier médicaux des patients.
 
-Un deuxieme firewall est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée.
+Un deuxieme firewall qui va jouer un rôle important car il gère l'accès depuis l'exterieur est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
 
 Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la TRUSTED zone et de la LAN. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
 Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
+
+Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant donné du nombre de machines et de serveurs dans le réseau. Cependant, le fait que l'entreprise veuille prioriser la sécurité de l'infrastructure car les données sensibles tel que les dossiers médicaux des patient sont un élément important à sécuriser, nous a convaincu d'ajouter un deuxième firewall. De plus la gestion et donc l'évolutivitée est plus simple a gérer avec cette topologie. 
+
+Dernièrement, plus de firewall serait totalement inutile et overkill point de vue sécuritée et prix de l'infrastrucure. Le fait d'avoir trop de firewall pourrait ausi impacter les performances
 
 ### LAN
 
