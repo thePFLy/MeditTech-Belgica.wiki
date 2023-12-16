@@ -386,6 +386,7 @@ do copy run start
 <details>
 <summary> Configuration poste clients LAN-01 </summary>
 
+```
 secretary-LAN-01
 --------------------------
 # DHCP config for eth0
@@ -423,7 +424,6 @@ iface eth0 inet dhcp
 	hostname secretary-LAN-02
 ```
 </details>
-
 <details>
 <summary> Configuration pour poste clients LAN-03 </summary>
 
@@ -472,7 +472,6 @@ name MED, 10.1.30.50 -> .99
 Lease-Time -> 24h
 ```
 </details>
-
 <details>
 <summary> DNS</summary>
 
@@ -487,6 +486,7 @@ REVERSE:
 </details>
 
 ### DMZ [10.20.0.0/24]
+
 <details>
 <summary> DB-DMZ </summary>
 
@@ -499,7 +499,6 @@ iface eth0 inet static
         gateway 10.20.0.1
 ````
 </details>
-
 <details>
 <summary> WEB-DMZ </summary>
 
