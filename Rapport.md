@@ -559,6 +559,12 @@ on bloque le traffic ver sle broadcast -> en .255
 
 **FW-01:**
 
+![image (6)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/ad1c289b-9df2-4cc5-b930-69ba3ab684ed)
+
+**FW-02:**
+
+![image(7)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/91c37677-5e68-41d6-9376-3df16b8e070d)
+
 <details>
 <symmary> LAN </summary>
 
@@ -719,6 +725,12 @@ Si on avait besoin d'installer ce genres d'appareil, un VLAN serait ajouté pour
 
 ### Imprimantes
 Dans le cas ou des imprimantes sont ajoutées par la suite elles seraient dans le VLAN 10 (PROD).
+
+### WI-FI
+
+Bloquer certains URL, certains d'entre eux sont connus pour être à problèmes. 
+
+Idem pour certains protocoles
 
 
 ## Conclusion
