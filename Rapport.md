@@ -41,6 +41,8 @@ Un deuxieme firewall qui va jouer un rôle important car il gère l'accès depui
 Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la *TRUSTED* zone et de la *LAN*. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
 Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
 
+De plus, si le 2e FW tombe, nous pouvons configurer le premier pour que les médecins puissent s'y connecter en 4G et toujours accéder aux services internes.
+
 Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant donné du nombre de machines et de serveurs dans le réseau. Cependant, le fait que l'entreprise veuille prioriser la sécurité de l'infrastructure car les données sensibles tel que les dossiers médicaux des patient sont un élément important à sécuriser, nous a convaincu d'ajouter un deuxième firewall. De plus la gestion et donc l'évolutivitée est plus simple a gérer avec cette topologie. 
 
 Dernièrement, plus de firewall serait totalement inutile et overkill point de vue sécuritée et prix de l'infrastrucure. Le fait d'avoir trop de firewall pourrait ausi impacter les performances
