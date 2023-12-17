@@ -653,7 +653,7 @@ Notre version Windows ne nous a pas permis de créer des règles gpo.
 
 ### Configuration contre ARP cache poisoning
 
-Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. De toute manière, la LAN n'a pas besoin de se protéger contre cette menace car elle ne communique pas avec l'extérieur. Il est par contre fort utile d'activer l'option ARP watch sur nos Pfsense pour surveiller le trafic et générer des alertes en cas d'anomalie.
+Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. De toute manière, la LAN n'a pas besoin de se protéger contre cette menace car elle ne communique pas avec l'extérieur. 
 
 ### Configuration STP Exploit
 
