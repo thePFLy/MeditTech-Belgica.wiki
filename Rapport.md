@@ -489,7 +489,7 @@ FORWARD:
 www -> serveur web
 api -> serveur database
 REVERSE:
-
+creation de la zone (vide -> empêche usurpation)
 ```
 </details>
 
