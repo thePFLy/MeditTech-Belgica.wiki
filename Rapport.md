@@ -567,20 +567,11 @@ on allow le traffic mail pour le office externe
 Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des attaques par flooding. Toutes les connexions venant de l'extérieur seront des requêtes web, nous allons filtrer le protocole https. 
 
 ### Configuration VPN
-port perso 7777
-
-certificats require
-
-cocher dynamic ip -> permet a un client de partager sa 4G par example pour changer leur ip
-
-Sécurité en + -> topology net30 car on veut mettre les client dans des sous reseaux /30 -> avantage securité desavantage -> moins d'ip dispo pour vpn mais pas besoin car pas bcp de medecins
-
-Eviter la mise en cache des identifiants -> custom options: auth-nocache
+La configuration VPN utilise le port 7777 et nécessite des certificats. L'option "Dynamic IP" est activée, permettant aux utilisateurs de partager leur connexion 4G pour changer dynamiquement leur adresse IP. Pour renforcer la sécurité, la topologie "net30" est sélectionnée, plaçant les clients dans des sous-réseaux /30. Bien que cela réduise les adresses IP, cela suffit étant donné le faible nombre de médecins utilisant le VPN. Pour éviter la mise en cache des identifiants, l'option "auth-nocache" est ajoutée.
 
 ### Configuration SSH/HTTPS PFSENSE
-mdp différents du swl3
-acces depuis vlan 20 via ACL
-mdp haché
+La configuration SSH implique l'utilisation de mots de passe distincts pour le switch Layer 3 (SWL3) et l'accès est limité au VLAN 20. Les mots de passe sont stockés de manière sécurisée sous forme de hachage.
+
 
 ### config SWL3
 
