@@ -576,7 +576,7 @@ on bloque le traffic ver sle broadcast -> en .255
 <details>
 <symmary>WAN1</summary>
 
-
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/cab1edaa-4d9f-431c-a63a-e2186b42011b)
 
 </details>
 
