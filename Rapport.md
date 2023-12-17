@@ -539,9 +539,11 @@ LAN
 
 Un lease time d'une journée est plus adapté pour notre LAN. Nous sommes dotés d'un nombre stable et prévisible d'appareils. Cela peut également améliorer les performances et la fiabilité du réseau, car elle minimise les risques de conflits d'adresses IP ou de modifications susceptibles de perturber la communication entre les appareils. De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau, car elle nécessite moins d'intervention et de maintenance de la part du serveur DHCP.
 
-Pour se protéger du DHCP flooding, nous configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir.
+Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir. Malheureusement, nous n'avons pas accès aux règles gpo pour l'AD sur notre serveur.
 
-Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone.
+Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Et nous limitons le nombre de requêtes DHCP via un limiteur dans la section "traffic shaper"
+
+Cela est peu probable mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping
 
 
 DMZ
