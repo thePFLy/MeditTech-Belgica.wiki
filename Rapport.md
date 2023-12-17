@@ -34,12 +34,12 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 ## Justification de la topologie
 
 ### FIREWALL
-Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01. Il est placé au centre des communications internes pour protéger les services contre les attaques malveillantes. Par exemple, une machine introduite dans le réseau interne filtrant le trafic entrant et sortant et n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la *TRUSTED* et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'*AD* contenant des fichiers sensibles tel que le dossier médicaux des patients.
+Le premier firewall va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01.
 
-Un deuxième firewall qui va jouer un rôle important car il gère l'accès depuis l'extérieur, est installé afin de protégé la base de donnée qui contient des informations utilisateurs, tel que des informations d'identification ou des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
+Un deuxième firewall qui va jouer un rôle important car il gère l'accès depuis l'extérieur. Il est installé afin de protégé la base de donnée qui contient des informations utilisateurs. Il empêche aussi toutes connexions vers les zones internes.
 
-Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la *TRUSTED* zone et de la *LAN*. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
-Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
+Nous avons réfléchis au nombre de firewall utile pour cette entreprise et avons décidé d'en implémenter deux. Ce n'est pas plus sécurisé mais cela nous permet de configurer plus facilement et clairement les règles pour les différentes zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewalls. 
+Même si un firewall est compromis l'autre est toujours en place. De ce fait nous ne perdons que le web mais nous gardons la connexion VPN.
 
 De plus, si le 2e FW tombe, nous pouvons configurer le premier pour que les médecins puissent s'y connecter en 4G et toujours accéder aux services internes.
 
