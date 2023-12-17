@@ -536,6 +536,8 @@ Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des a
 
 ### Configuration du DHCP
 
+### Configuration SSH/HTTPS PFSENSE
+
 <details>
 <summary> LAN </summary>
 
