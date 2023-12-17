@@ -554,7 +554,14 @@ Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des a
 
 ### Configuration VPN
 port perso 7777
+
 certificats require
+
+cocher dynamic ip -> permet a un client de partager sa 4G par example pour changer leur ip
+
+Sécurité en + -> topology net30 car on veut mettre les client dans des sous reseaux /30 -> avantage securité desavantage -> moins d'ip dispo pour vpn mais pas besoin car pas bcp de medecins
+
+Eviter la mise en cache des identifiants -> custom options: auth-nocache
 
 ### Configuration du DHCP
 lease time
