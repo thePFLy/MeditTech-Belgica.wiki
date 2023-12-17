@@ -605,9 +605,9 @@ Un lease time d'une journée est plus adapté pour notre LAN car:
 
 De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau.
 
-Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir. Malheureusement, nous n'avons pas accès aux règles gpo pour l'AD sur notre serveur.
+Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur Windows le nombre de requêtes DHCP qu'il peut recevoir. Malheureusement, nous n'avons pas accès aux règles GPO pour l'AD sur notre serveur.
 
-Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Comme nos Pfsense bloquent le trafic indésirable, nous n'avons pas besoin de nous protéger contre une attaque DHCP flooding.
+Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Nous n'avons alors pas besoin de nous protéger contre une attaque DHCP flooding.
 
 Cela est impossible mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous pourrions configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping.
 
