@@ -115,9 +115,11 @@ ignore MTU
 
 OPENVPN
 
+```
+
 **Voir justification pour les règles firewall**
 
-```
+
 </details>
 <details>
 <summary> FW2 </summary>
@@ -135,9 +137,10 @@ enable redistribuate connected network
 interfaces: area 0.0.0.0
 ignore MTU
 
+```
+
 **Voir justification pour les règles firewall**
 
-```
 </details>
 
 ### LAN [10.1.0.0/24]
