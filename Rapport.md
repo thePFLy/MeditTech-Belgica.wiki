@@ -529,14 +529,34 @@ iface eth0 inet dhcp
 ## Justification de la configuration
 
 ### Règles firewall
+FW-01
+bloquage :
+de l'add spoofing  -> on bloque les réseaux privés pas used (172 et 192)
+on bloque le host 0.0.0.0
+on bloque le traffic loopback -> 127.0.0.0
+on blique les ip utilisé pours des docs ->  192.0.2.0
+on bloque le multicast -> 224.0.0.0
+on bloque  -> 255.255.255.255 (requete de diffusion)
+on bloque des paquets icmp
+on bloque le traffic ver sle broadcast -> en .255
+
+on allow que les paquets web/dhcp/dns depuis la lan et les paquets pour folder sharing depuis les pc du vlan medecin
+on allow le traffic mail pour le office externe
 
 Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des attaques par flooding. Toutes les connexions venant de l'extérieur seront des requêtes web, nous allons filtrer le protocole https. 
 
 ### Configuration VPN
+port perso 7777
+certificats require
 
 ### Configuration du DHCP
+lease time
+dhcp pour chaques vlan
 
 ### Configuration SSH/HTTPS PFSENSE
+mdp différents du swl3
+acces depuis vlan 20
+mdp haché
 
 <details>
 <summary> LAN </summary>
