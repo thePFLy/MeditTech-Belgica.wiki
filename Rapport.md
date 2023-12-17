@@ -579,11 +579,20 @@ Eviter la mise en cache des identifiants -> custom options: auth-nocache
 
 ### Configuration SSH/HTTPS PFSENSE
 mdp différents du swl3
-acces depuis vlan 20
+acces depuis vlan 20 via ACL
 mdp haché
 
 ### config SWL3
-mot de passe console différent
+´´´
+service password-encryption
+enable secret *****
+line console 0
+   password *****
+   login
+line vty 0 4
+   password *****
+   login
+´´´
 
 
 ### Configuration du DHCP
