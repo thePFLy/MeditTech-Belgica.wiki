@@ -532,12 +532,19 @@ iface eth0 inet dhcp
 FW-01
 bloquage :
 de l'add spoofing  -> on bloque les réseaux privés pas used (172 et 192)
+
 on bloque le host 0.0.0.0
+
 on bloque le traffic loopback -> 127.0.0.0
+
 on blique les ip utilisé pours des docs ->  192.0.2.0
+
 on bloque le multicast -> 224.0.0.0
+
 on bloque  -> 255.255.255.255 (requete de diffusion)
+
 on bloque des paquets icmp
+
 on bloque le traffic ver sle broadcast -> en .255
 
 on allow que les paquets web/dhcp/dns depuis la lan et les paquets pour folder sharing depuis les pc du vlan medecin
