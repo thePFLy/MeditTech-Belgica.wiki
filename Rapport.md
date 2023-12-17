@@ -568,6 +568,10 @@ mdp différents du swl3
 acces depuis vlan 20
 mdp haché
 
+### config SWL3
+mot de passe console différent
+
+
 ### Configuration du DHCP
 
 <details>
