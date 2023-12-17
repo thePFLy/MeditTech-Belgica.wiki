@@ -607,9 +607,9 @@ De plus, une durée de location longue peut simplifier la gestion et l'administr
 
 Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir. Malheureusement, nous n'avons pas accès aux règles gpo pour l'AD sur notre serveur.
 
-Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Et nous limitons le nombre de requêtes DHCP via un limiteur dans la section "traffic shaper"
+Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Comme nos Pfsense bloquent le trafic indésirable, nous n'avons pas besoin de nous protéger contre une attaque DHCP flooding.
 
-Cela est peu probable mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping.
+Cela est impossible mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous pourrions configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping.
 
 Étant donné que nos postes clients sont virtualisés grâce à une image, à chaque reboot ces dernières sont construites avec une nouvelle Mac address. Impossible donc d'utiliser Dynamic Arp Inspection. Il est donc infaisable d'enregistrer manuellement les adresses Mac pour se protéger du ARP cache poisoning. Mais nous pouvons tout de même activer la sécurité portuaire avec une limite d'adresses MAC autorisées.
 
@@ -653,7 +653,7 @@ Notre version Windows ne nous a pas permis de créer des règles gpo.
 
 ### Configuration contre ARP cache poisoning
 
-Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. En revanche nous pouvons limiter aux ports des commutateurs le nombre d'adresse mac par interface. Ainsi, nous pouvons limiter le nombre de machine à se connecter et être connu par section du réseau.
+Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. De toute manière, la LAN n'a pas besoin de se protéger contre cette menace car elle ne communique pas avec l'extérieur. Il est par contre fort utile d'activer l'option ARP watch sur nos Pfsense pour surveiller le trafic et générer des alertes en cas d'anomalie.
 
 ### Configuration STP Exploit
 
