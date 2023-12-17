@@ -12,7 +12,7 @@
 
 ## Topologie physique
 
-![image (3)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/f607d3fe-5fb7-4f1c-809c-996d1241e020)
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/a4b34f1c-446d-4efc-b76b-590600a1008d)
 
 
 ## Tableau des subnets
