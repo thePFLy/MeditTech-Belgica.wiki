@@ -602,6 +602,9 @@ Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre
 
 ### Ports
 
+### Configuration contre ARP cache poisoning
+
+Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. En revanche nous pouvons limiter aux ports des commutateurs le nombre d'adresse mac par interface. Ainsi, nous pouvons limiter le nombre de machine à se connecter et être connu par section du réseau.
 
 ## aller plus loin
 
