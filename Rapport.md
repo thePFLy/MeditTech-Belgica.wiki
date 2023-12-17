@@ -535,7 +535,8 @@ iface eth0 inet dhcp
 
 ### Configuration du DHCP
 
-LAN
+<details>
+<summary> LAN </summary>
 
 Un lease time d'une journée est plus adapté pour notre LAN. Nous sommes dotés d'un nombre stable et prévisible d'appareils. Cela peut également améliorer les performances et la fiabilité du réseau, car elle minimise les risques de conflits d'adresses IP ou de modifications susceptibles de perturber la communication entre les appareils. De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau, car elle nécessite moins d'intervention et de maintenance de la part du serveur DHCP.
 
@@ -548,13 +549,15 @@ Cela est peu probable mais dans l'éventualité où une personne se connecterait
 Étant donné que nos postes clients sont virtualisés grâce à une image, à chaque reboot ces dernières sont construites avec une nouvelle Mac address. Impossible donc d'utiliser Dynamic Arp Inspection. Il est donc infaisable d'enregistrer manuellement les adresses Mac pour se protéger du ARP cache poisoning. Mais nous pouvons tout de même activer la sécurité portuaire avec une limite d'adresses MAC autorisées.
 
 Une idée était de configuré sur le serveur DHCP, uniquement les adresses MAC autorisées à envoyer des requêtes DHCP. Mais avec notre soucis, cela nous est impossible à configurer.
-
-
-DMZ
+</details>
+<details>
+<summary> DMZ </summary>
 
 Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
 
 Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre le DHCP flooding.
+
+</details>
 
 ### Configuration DNS
 
