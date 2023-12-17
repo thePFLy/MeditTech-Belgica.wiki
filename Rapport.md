@@ -630,9 +630,7 @@ Limiteur sur le Pfsense pour limiter le trafic et empêcher les attaques par dé
 
 Règles FW pour limiter l'accès aux personnes autorisées.
 
-Pour contrer le cache poisoning, implémentation de DNSSEC et utiliser des ports aléatoires pour perturber les assaillants.
-
-Afin de lutter contre le DNS Spoofing, implémentation de DNSSEC et désactiver les réponses récursives.
+N'ayant pas de serveur DNS dans la DMZ, nous ne devons pas nous soucis d'attaques comme le cache poisoning ou le DNS Spoofing. Si toutefois nous décidons pour l'avenir d'en déployer un, il faudrait utiliser DNSSEC et désactiver les réponses récursives pour se protéger correctement.
 
 Nous avons créé une zone reverse pour empêcher qu'un utilisateur malveillant nous l'usurpe.
 
