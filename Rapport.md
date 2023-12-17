@@ -8,8 +8,7 @@
 
 ## Topologie (schéma logique)
 
-to do (Jonas). -> Une topologie logique détaillée permettant de définir, expliciter et situer les
-différentes sécurités à mettre en place
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/997bc870-4748-4827-bb6d-9edf031a5838)
 
 ## Topologie physique
 
