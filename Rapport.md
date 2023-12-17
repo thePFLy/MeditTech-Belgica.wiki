@@ -214,6 +214,17 @@ passive-interface g0/1
 passive-interface g0/2
 passive-interface g0/3
 
+access-list 1 permit 10.1.20.0 0.0.0.255
+
+ip domain-name meditech.belgica.be
+crypto key generate rsa
+username admin secret grp08jjsm!
+
+line vty 0 4
+transport input ssh
+login local
+access-class 1 in
+
 do copy run start
 ```
 </details>
