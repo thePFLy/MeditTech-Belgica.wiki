@@ -560,7 +560,7 @@ on bloque le traffic ver sle broadcast -> en .255
 **FW-01:**
 
 <details>
-<symmary> LAN </summary>
+<summary> LAN </summary>
 
 ![image (1)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/6a8cef71-834b-4d2f-8918-6994bbccf515)
 
@@ -570,21 +570,21 @@ on bloque le traffic ver sle broadcast -> en .255
 </details>
 
 <details>
-<symmary>TRUSTED</summary>
+<summary>TRUSTED</summary>
 
 ![image (7)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/9b2cfdec-435f-4aa4-bd79-fb751e0c7178)
 
 </details>
 
 <details>
-<symmary>WAN1</summary>
+<summary>WAN1</summary>
 
 ![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/cab1edaa-4d9f-431c-a63a-e2186b42011b)
 
 </details>
 
 <details>
-<symmary>WAN2</summary>
+<summary>WAN2</summary>
 
 
 
@@ -593,27 +593,27 @@ on bloque le traffic ver sle broadcast -> en .255
 **FW-02:**
 
 <details>
-<symmary> LAN </summary>
+<summary> LAN </summary>
 
 
 </details>
 
 <details>
-<symmary> DMZ </summary>
+<summary> DMZ </summary>
 
 
 
 </details>
 
 <details>
-<symmary>WIFI</summary>
+<summary>WIFI</summary>
 
 ![image (11)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/d7302b8f-02e1-4be7-b3be-b2ab87012729)
 
 </details>
 
 <details>
-<symmary>WAN</summary>
+<summary>WAN</summary>
 
 ![image(7)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/91c37677-5e68-41d6-9376-3df16b8e070d)
 
