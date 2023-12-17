@@ -555,6 +555,44 @@ on bloque des paquets icmp
 
 on bloque le traffic ver sle broadcast -> en .255
 
+**FW-01:**
+<details>
+<symmary>LAN</summary>
+
+</details>
+
+<details>
+<symmary>TRUSTED</summary>
+
+</details>
+
+<details>
+<symmary>WAN</summary>
+
+</details>
+
+**FW-02:**
+
+<details>
+<symmary>LAN</summary>
+
+</details>
+
+<details>
+<symmary>DMZ</summary>
+
+</details>
+
+<details>
+<symmary>WIFI</summary>
+
+</details>
+
+<details>
+<symmary>WAN</summary>
+
+</details>
+
 on allow que les paquets web/dhcp/dns depuis la lan et les paquets pour folder sharing depuis les pc du vlan medecin
 on allow le traffic mail pour le office externe
 
