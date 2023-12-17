@@ -563,14 +563,19 @@ Sécurité en + -> topology net30 car on veut mettre les client dans des sous re
 
 Eviter la mise en cache des identifiants -> custom options: auth-nocache
 
-### Configuration du DHCP
-lease time
-dhcp pour chaques vlan
-
 ### Configuration SSH/HTTPS PFSENSE
 mdp différents du swl3
 acces depuis vlan 20
 mdp haché
+
+### Configuration du DHCP
+
+<details>
+<summary> VLAN </summary>
+En gérant les requêtes DHCP par VLAN, nous limitons la charge globale du réseau en confinant le trafic DHCP à ce vlan.
+
+Il est également plus aisé de configurer les pools et accès en segmentant par vlans. Ainsi, nous empêchons le risque de conflit d'adresse IP.
+</details>
 
 <details>
 <summary> LAN </summary>
