@@ -571,56 +571,39 @@ on bloque le traffic ver sle broadcast -> en .255
 
 <details>
 <summary>TRUSTED</summary>
-
 ![image (7)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/9b2cfdec-435f-4aa4-bd79-fb751e0c7178)
-
 </details>
 
 <details>
 <summary>WAN1</summary>
-
-![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/cab1edaa-4d9f-431c-a63a-e2186b42011b)
-
+![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186073454353584138/image.png?ex=6591ebfb&is=657f76fb&hm=78e7e411d1aec6b0e67a66fdb39bf94a7cfb7848b3abf5e597afb6a1657e857b&)
 </details>
 
 <details>
 <summary>WAN2</summary>
-
-
-
+![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186073114229100595/image.png?ex=6591ebaa&is=657f76aa&hm=eb60f17adcc2961278ab638af079a9c4004c13df0d99377d6a5283323bc3b239&)
 </details>
 
 **FW-02:**
 
 <details>
 <summary> LAN </summary>
-
-
+![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186072327507677245/image.png?ex=6591eaef&is=657f75ef&hm=af6fd4eace770565238942da3fc3ec78978925f8fd3b8572f35721bf26090f2a&)
 </details>
 
 <details>
 <summary> DMZ </summary>
-
 ![image](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/ac88d8d1-18d4-4268-a35e-b0dfbae94894)
-
-
 </details>
 
 <details>
 <summary>WIFI</summary>
-
-![image (11)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/d7302b8f-02e1-4be7-b3be-b2ab87012729)
-
-![image](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/1f791e28-68ae-414f-8511-e087b270eafa)
-
-
+![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186071799033774261/image.png?ex=6591ea71&is=657f7571&hm=012c510b3ad10dea51a89878d74d695cdff9e387b3a333118eeb7eb6d718fa75&)
 </details>
 
 <details>
 <summary>WAN</summary>
-
 ![image(7)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/91c37677-5e68-41d6-9376-3df16b8e070d)
-
 </details>
 
 on allow que les paquets web/dhcp/dns depuis la lan et les paquets pour folder sharing depuis les pc du vlan medecin
