@@ -574,7 +574,14 @@ on bloque le traffic ver sle broadcast -> en .255
 </details>
 
 <details>
-<symmary>WAN</summary>
+<symmary>WAN1</summary>
+
+
+
+</details>
+
+<details>
+<symmary>WAN2</summary>
 
 
 
