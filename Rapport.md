@@ -662,7 +662,7 @@ Si l'on veut aller plus loin, en cas de défaillance de l'ISP, la connexion Inte
 
 ## Conclusion
 
-
+Ce projet a été une tâche fort complexe et a représenté une charge de travail conséquente qui a demandé une assez grande organisation et coordination de notre part. Néanmoins, le fait de pouvoir enfin mettre en pratique ce côté du cours de réseau dont on nous parle depuis la première année était très enrichissant. Devoir apprendre de nouveaux protocols de notre côté et expérimenter avec certains modèles de matériels auxquels nous ne sommes pas habitué nous a vraiment poussé à sortir de notre zone de confort. Aujourd'hui il est facile de considéré la sécurité comme la partie la plus importante lorsque l'on parle de réseaux, et ce travail a été d'une part une excellente introduction à ce que représente réellement la sécurité des réseaux de nos jour, mais aussi une opportunité de montrer notre bonne assimilation de la matière des cours de réseaux de cette année et de toutes les années précédentes.
 
 Nous avons travaillé ensemble ou en général par 2 (via discord + Proxmox): Une personne sur la machine et l'autre supervisant le tout ou reprennant la première personne (review).
 Les autres éléments du groupe disponibles pendant ce temps travaillait sur le rapport et la recherche de sécurité.
