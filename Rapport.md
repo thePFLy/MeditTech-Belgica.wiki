@@ -601,6 +601,7 @@ on bloque le traffic ver sle broadcast -> en .255
 <details>
 <summary> DMZ </summary>
 
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/ac88d8d1-18d4-4268-a35e-b0dfbae94894)
 
 
 </details>
@@ -609,6 +610,9 @@ on bloque le traffic ver sle broadcast -> en .255
 <summary>WIFI</summary>
 
 ![image (11)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/d7302b8f-02e1-4be7-b3be-b2ab87012729)
+
+![image](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/1f791e28-68ae-414f-8511-e087b270eafa)
+
 
 </details>
 
