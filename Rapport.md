@@ -583,7 +583,8 @@ acces depuis vlan 20 via ACL
 mdp haché
 
 ### config SWL3
-´´´
+
+```
 service password-encryption
 enable secret *****
 line console 0
@@ -592,7 +593,7 @@ line console 0
 line vty 0 4
    password *****
    login
-´´´
+```
 
 
 ### Configuration du DHCP
