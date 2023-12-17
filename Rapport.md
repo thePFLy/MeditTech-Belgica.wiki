@@ -679,7 +679,7 @@ Au niveau de la topologie, nous avons tous réflechi lors des TP à celle-ci.
 | DHCP | Julien / Max |
 | DNS | Max |
 | WEB | Max |
-| WIFI | Max |
+| WIFI | Max / Simon |
 | AD | Simon / Max |
 | Schéma Topologique précis | Jonas |
 | RECHERCHES SECU | Julien |
