@@ -648,7 +648,9 @@ Notre version Windows ne nous a pas permis de créer des règles gpo.
 
 <details>
 <summary> Active Directory </summary>
+
 ![image (4)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/894e2a09-5f8f-4faa-9470-af6f2bc12c33)
+
 </details>
 
 ### Configuration contre ARP cache poisoning
