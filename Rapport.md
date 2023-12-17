@@ -672,4 +672,24 @@ Si l'on veut aller plus loin, en cas de défaillance de l'ISP, la connexion Inte
 
 ## Conclusion
 
-Une conclusion qui précise, entre autres, le rôle de chacun dans le travail.
+Nous avons travaillé ensemble ou en général par 2 (via discord + Proxmox): Une personne sur la machine et l'autre supervisant le tout ou reprennant la première personne (review).
+Les autres éléments du groupe disponibles pendant ce temps travaillait sur le rapport et la recherche de sécurité.
+Au niveau de la topologie, nous avons tous réflechi lors des TP à celle-ci. 
+
+| Tâche | Participants |
+| --- | --- |
+| TOPOLOGIE | Simon / Julien / Jonas / Max |
+| SSH | jonas / Simon |
+| VPN | Simon / Max |
+| WIKI | Julien / Simon |
+| ROUTER CISCO | Simon / Julien / Max |
+| SWITCH CISCO | Simon / Julien / Max |
+| ROUTAGE | Simon / Julien / Max |
+| REGLES FIREWALL | Maxime / Simon / Julien / Jonas |
+| DHCP | Julien / Max |
+| DNS | Max |
+| WEB | Max |
+| WIFI | Max |
+| AD | Simon / Max |
+| Schéma Topologique précis | Jonas |
+| RECHERCHES SECU | Julien |
