@@ -573,19 +573,6 @@ La configuration VPN utilise le port 7777 et nécessite des certificats. L'optio
 La configuration SSH implique l'utilisation de mots de passe distincts pour le switch Layer 3 (SWL3) et l'accès est limité au VLAN 20. Les mots de passe sont stockés de manière sécurisée sous forme de hachage.
 
 
-### config SWL3
-
-```
-service password-encryption
-enable secret *****
-line console 0
-   password *****
-   login
-line vty 0 4
-   password *****
-   login
-```
-
 
 ### Configuration du DHCP
 
