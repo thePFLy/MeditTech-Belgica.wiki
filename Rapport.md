@@ -615,6 +615,16 @@ Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre
 
 Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. En revanche nous pouvons limiter aux ports des commutateurs le nombre d'adresse mac par interface. Ainsi, nous pouvons limiter le nombre de machine à se connecter et être connu par section du réseau.
 
+### Configuration STP Exploit
+
+N'ayant pas de boucle dans notre infrastructure, nous n'avons pas besoin de configuré Spanning Tree et de le protéger.
+
+### Configuration DTP Exploit
+
+Nous n'utilisons pas DTP pour la négociation automatique. A la place, nous configurons manuellement le mode de fonctionnement de chaque port en fonction de son rôle prévu dans le réseau.
+
+De plus, nous configurons le VLAN natif sur les ports trunk pour éviter les vulnérabilités qui pourraient être exploitées par un changement du VLAN natif par une attaque DTP.
+
 ## aller plus loin
 
 ### Appareils d'imagerie médicales (scan, radio)
