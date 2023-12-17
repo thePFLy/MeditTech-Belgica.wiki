@@ -215,6 +215,7 @@ passive-interface g0/2
 passive-interface g0/3
 
 access-list 1 permit 10.1.20.0 0.0.0.255
+access-list 1 deny any
 
 ip domain-name meditech.belgica.be
 crypto key generate rsa
