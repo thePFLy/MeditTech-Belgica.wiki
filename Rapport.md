@@ -608,7 +608,7 @@ on bloque le traffic ver sle broadcast -> en .255
 <details>
 <summary>WIFI</summary>
 
-![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186071799033774261/image.png?ex=6591ea71&is=657f7571&hm=012c510b3ad10dea51a89878d74d695cdff9e387b3a333118eeb7eb6d718fa75&)
+![image](https://cdn.discordapp.com/attachments/1152188598028873739/1186074726494380173/image.png?ex=6591ed2a&is=657f782a&hm=edac11ca747a8f482b55f8134d11b49daae06d8932f41dcfc43df692eef23491&)
 
 </details>
 
