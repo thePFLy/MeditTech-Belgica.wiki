@@ -598,7 +598,12 @@ Il est également plus aisé de configurer les pools et accès en segmentant par
 <details>
 <summary> LAN </summary>
 
-Un lease time d'une journée est plus adapté pour notre LAN. Nous sommes dotés d'un nombre stable et prévisible d'appareils. Cela peut également améliorer les performances et la fiabilité du réseau, car elle minimise les risques de conflits d'adresses IP ou de modifications susceptibles de perturber la communication entre les appareils. De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau, car elle nécessite moins d'intervention et de maintenance de la part du serveur DHCP.
+Un lease time d'une journée est plus adapté pour notre LAN car:
+- Nous sommes dotés d'un nombre prévisible d'appareils. 
+- Les appareils du LAN sont pas nombreux donc libérer une adresse trop souvent ne serait pas utile (contrairement au pc public)
+- Le fait de le définir à une journée est un peu un entre deux entre le jamais renouveler et le faire trop régulièrement
+
+De plus, une durée de location longue peut simplifier la gestion et l'administration du réseau.
 
 Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur Windows, le nombre de requêtes DHCP peut recevoir. Malheureusement, nous n'avons pas accès aux règles gpo pour l'AD sur notre serveur.
 
