@@ -34,9 +34,9 @@ Voici les réseaux utilisés. Les Décription Machine 1 / Machine 2 corresponden
 ## Justification de la topologie
 
 ### FIREWALL
-Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01. Il est placé au centre des communications internes pour proteger les services contre les attaques malveillantes provenant donc des machines tel que une machine introduite dans le réseau interne ou même un attaquants en interne filtrant le trafic entrant et sortant et en n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la *TRUSTED* et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'*AD* contenant des fichiers sensibles tel que le dossier médicaux des patients.
+Le premier firewall qui va jouer le rôle de sécurité par rapport aux attaques provenant du *LAN* vers les serveurs ou l'interface *LAN* du FW-01. Il est placé au centre des communications internes pour protéger les services contre les attaques malveillantes. Par exemple, une machine introduite dans le réseau interne filtrant le trafic entrant et sortant et n'autorisant que le trafic vers les serveurs hébergeant les services DNS et DHCP de la *TRUSTED* et bloquant l'accès aux machines en dehors du VLAN des médecins vers l'*AD* contenant des fichiers sensibles tel que le dossier médicaux des patients.
 
-Un deuxieme firewall qui va jouer un rôle important car il gère l'accès depuis l'exterieur est installé afin de protégé la base de donnée qui contient des informations utilisateurs, telles que des informations d'identification, des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
+Un deuxième firewall qui va jouer un rôle important car il gère l'accès depuis l'extérieur, est installé afin de protégé la base de donnée qui contient des informations utilisateurs, tel que des informations d'identification ou des données personnelles, ce qui en fait une cible attrayante pour les cybercriminels. Il est en fait une couche de protection supplémentaire pour les données stockés dans la base de donnée. Il empêche aussi toutes connexions vers les zones internes.
 
 Nous avons réflechi au nombre de firewall utile pour cette entreprise. Le fait d'avoir un firewall qui est dédié pour protéger la zone DMZ et le WIFI et un autre placé du côté de la *TRUSTED* zone et de la *LAN*. La configuration est alors plus claire et plus sécurisée car nous avons des règles définies pour chaques zones. De plus la surveillance du trafic séparé en zones est plus simple avec deux firewall. 
 Même si un firewall est compromis l'autre est toujours en place pour fournir donc une protection.
@@ -83,7 +83,7 @@ Deux serveurs sont présents dans cette zone: le serveur web et la base de donn�
 Ceux-ci permettront que les clients prennent rendez-vous depuis l’extérieur ou du réseau *WIFI*. La base de donné est du **postgresql** et expose le port 5432, le serveur WEB est sous **nginx** (performance, stabilité) et expose les ports 80-8080-443. 
 
 ### WIFI
-Nous avons décidé de séparer physiquement le réseau invité de la TRUSTED zone et du LAN de l'entreprise pour empêcher des accès non autorisé aux ressources internes grâce au firewall et à l'emplacement du wifi. En plus de ça depuis le wifi via des règles du FW-02 nous autorisons seulement l'accès au web de la DMZ. 
+Nous avons décidés de séparer physiquement le réseau invité de la TRUSTED zone et du LAN de l'entreprise pour empêcher des accès non autorisé aux ressources internes grâce au firewall et à l'emplacement du wifi. En plus de ça depuis le wifi via des règles du FW-02 nous autorisons seulement l'accès au web de la DMZ. 
 
 ### VPN
 La place du VPN est définie sur le FW-01 pour des raisons logiques de sécurité et d'accès. Le vpn sera accessible par les médecins via openVPN quand ils sont en déplacement. Les médecins doivent pouvoir accéder à l'AD pour consulter les dossiers médicaux à distance, ils ont donc accès à la TRUSTED zone via un port personnalisé par sécurité.
@@ -611,9 +611,10 @@ Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN o
 
 Cela est impossible mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous pourrions configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping.
 
-Étant donné que nos postes clients sont virtualisés grâce à une image, à chaque reboot ces dernières sont construites avec une nouvelle Mac address. Impossible donc d'utiliser Dynamic Arp Inspection. Il est donc infaisable d'enregistrer manuellement les adresses Mac pour se protéger du ARP cache poisoning. Mais nous pouvons tout de même activer la sécurité portuaire avec une limite d'adresses MAC autorisées.
+Étant donné que nos postes clients sont virtualisés grâce à une image, à chaque reboot ces dernières sont construites avec une nouvelle Mac address. Impossible donc d'utiliser Dynamic Arp Inspection. Il est donc infaisable d'enregistrer manuellement les adresses Mac pour se protéger du ARP cache poisoning.
 
 Une idée était de configuré sur le serveur DHCP, uniquement les adresses MAC autorisées à envoyer des requêtes DHCP. Mais avec notre soucis, cela nous est impossible à configurer.
+
 </details>
 <details>
 <summary> DMZ </summary>
