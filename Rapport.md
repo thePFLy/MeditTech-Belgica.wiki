@@ -45,6 +45,8 @@ De plus, si le 2e FW tombe, nous pouvons configurer le premier pour que les méd
 
 Au vu de la taille de l'entreprise, un firewall aurait pu être suffisant étant donné du nombre de machines et de serveurs dans le réseau. Cependant, le fait que l'entreprise veuille prioriser la sécurité de l'infrastructure car les données sensibles tel que les dossiers médicaux des patient sont un élément important à sécuriser, nous a convaincu d'ajouter un deuxième firewall. De plus la gestion et donc l'évolutivitée est plus simple a gérer avec cette topologie. 
 
+En cas de défaillance de l'ISP, la connexion Internet pourrait basculer sur une connexion 4G en utilisant le firewall. Cette redondance garantit la disponibilité continue des services, ce qui donc permettrait aux utilisateurs de rester connectés même en cas de panne de l'ISP.
+
 Dernièrement, plus de firewall serait totalement inutile et overkill point de vue sécuritée et prix de l'infrastrucure. Le fait d'avoir trop de firewall pourrait ausi impacter les performances
 
 ### LAN
@@ -708,9 +710,6 @@ Si on avait besoin d'installer ce genres d'appareil, un VLAN serait ajouté pour
 
 ### Imprimantes
 Dans le cas ou des imprimantes sont ajoutées par la suite elles seraient dans le VLAN 10 (PROD).
-
-### Lien 4G au niveau du Firewall
-Si l'on veut aller plus loin, en cas de défaillance de l'ISP, la connexion Internet pourrait basculer sur une connexion 4G en utilisant le firewall. Cette redondance garantit la disponibilité continue des services, ce qui donc permettrait aux utilisateurs de rester connectés même en cas de panne de l'ISP.
 
 
 ## Conclusion
