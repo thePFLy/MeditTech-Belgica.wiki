@@ -543,16 +543,16 @@ Pour se protéger du DHCP flooding, nous voulions configurons sur notre serveur 
 
 Au niveau du pare-feu, nous bloquons le trafic DHCP ne provenant pas de la LAN ou trusted zone. Et nous limitons le nombre de requêtes DHCP via un limiteur dans la section "traffic shaper"
 
-Cela est peu probable mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping
+Cela est peu probable mais dans l'éventualité où une personne se connecterait physiquement et tenterait par une attaque DHCP flooding de rediriger le trafic sur son serveur DHCP, nous configurons sur les interfaces du SW-TRUSTED-01 et du SWL3-LAN du DHCP snooping.
+
+Étant donné que nos postes clients sont virtualisés grâce à une image, à chaque reboot ces dernières sont construites avec une nouvelle Mac address. Impossible donc d'utiliser Dynamic Arp Inspection. Il est donc infaisable d'enregistrer manuellement les adresses Mac pour se protéger du ARP cache poisoning. Mais nous pouvons tout de même activer la sécurité portuaire avec une limite d'adresses MAC autorisées.
+
+Une idée était de configuré sur le serveur DHCP, uniquement les adresses MAC autorisées à envoyer des requêtes DHCP. Mais avec notre soucis, cela nous est impossible à configurer.
 
 
 DMZ
 
 Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
-
-Nous n'avons pas besoin de configurer des mesures contre le dhcp snooping car aucun serveur dhcp malveillant ne peut s'introduire dans la LAN grâce aux règles de FW et le 2e Pfsense fournit lui-même les adresses dhcp aux clients wifi, aucune autre interface à craindre.
-
-De ce fait, nous n'avons pas besoin non plus de configurer Dynamic arc inspection.
 
 ### Configuration DNS
 
