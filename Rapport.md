@@ -634,6 +634,8 @@ Pour contrer le cache poisoning, implémentation de DNSSEC et utiliser des ports
 
 Afin de lutter contre le DNS Spoofing, implémentation de DNSSEC et désactiver les réponses récursives.
 
+Nous avons créé une zone reverse pour empêcher qu'un utilisateur malveillant nous l'usurpe.
+
 ### Configuration de l'AD
 
 L'Active Directory à comme rôle : DHCP, DNS et file server. 
