@@ -646,6 +646,11 @@ Notre version Windows ne nous a pas permis de créer des règles gpo.
 
 ### Ports
 
+<details>
+<summary> Active Directory </summary>
+![image (4)](https://github.com/thePFLy/MeditTech-Belgica/assets/71373002/894e2a09-5f8f-4faa-9470-af6f2bc12c33)
+</details>
+
 ### Configuration contre ARP cache poisoning
 
 Comme expliqué dans le point DHCP -> LAN, nous ne pouvons pas configurer les adresses mac statiquement. En revanche nous pouvons limiter aux ports des commutateurs le nombre d'adresse mac par interface. Ainsi, nous pouvons limiter le nombre de machine à se connecter et être connu par section du réseau.
