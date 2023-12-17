@@ -530,7 +530,7 @@ iface eth0 inet dhcp
 
 ### Règles firewall
 
-Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des attaques par flooding. Toutes les connxions venant de l'extérieur seront des requêtes web, nous allons filtrer le protocole https. 
+Nous utilisons des limiteurs et filtrage par protocole pour nous protéger des attaques par flooding. Toutes les connexions venant de l'extérieur seront des requêtes web, nous allons filtrer le protocole https. 
 
 ### Configuration VPN
 
