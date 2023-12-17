@@ -621,6 +621,14 @@ Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre
 
 ### Configuration DNS
 
+Limiteur sur le Pfsense pour limiter le trafic et empêcher les attaques par déni de services.
+
+Règles FW pour limiter l'accès aux personnes autorisées.
+
+Pour contrer le cache poisoning, implémentation de DNSSEC et utiliser des ports aléatoires pour perturber les assaillants.
+
+Afin de lutter contre le DNS Spoofing, implémentation de DNSSEC et désactiver les réponses récursives.
+
 ### Configuration de l'AD
 
 L'Active Directory à comme rôle : DHCP, DNS et file server. 
