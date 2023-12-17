@@ -554,6 +554,8 @@ DMZ
 
 Un petit lease time (1h) peut contribuer à la sécurité du réseau en réduisant le risque que des appareils non autorisés accèdent au réseau pendant une longue période. De plus, une durée de location courte peut améliorer la précision de la surveillance et du dépannage du réseau, car elle reflète plus fréquemment l’état actuel du réseau. En hébergeant un Wi-Fi public qui dessert de nombreux visiteurs, nous souhaitons utiliser une durée de location courte pour libérer rapidement des adresses IP et éviter d'en manquer.
 
+Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre le DHCP flooding.
+
 ### Configuration DNS
 
 ### Configuration de l'AD
