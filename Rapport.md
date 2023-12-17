@@ -623,6 +623,12 @@ Nous utilisons à nouveau un limiteur sur notre Pfsense pour se prémunir contre
 
 ### Configuration de l'AD
 
+L'Active Directory à comme rôle : DHCP, DNS et file server. 
+
+Des comptes utilisateurs ont été créés pour chaque fonction.
+
+Notre version Windows ne nous a pas permis de créer des règles gpo.
+
 ### Ports
 
 ### Configuration contre ARP cache poisoning
