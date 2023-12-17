@@ -113,22 +113,17 @@ enable redistribuate connected network
 interfaces: area 0.0.0.0
 ignore MTU
 
-set password 
+OPENVPN
 
-!
-! OPENVPN 
-!
+**Voir justification pour les règles firewall**
 
-https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
 ```
 </details>
 <details>
 <summary> FW2 </summary>
 
 ```
-!
 !OSPF
-!
 
 install package FRR
 enable ospf routing
@@ -140,12 +135,8 @@ enable redistribuate connected network
 interfaces: area 0.0.0.0
 ignore MTU
 
-set password 
-!
-!OPENVPN
-!
+**Voir justification pour les règles firewall**
 
-https://www.it-connect.fr/pfsense-configurer-un-vpn-ssl-client-to-site-avec-openvpn/
 ```
 </details>
 
