@@ -555,7 +555,7 @@ on bloque  -> 255.255.255.255 (requete de diffusion)
 
 on bloque des paquets icmp
 
-on bloque le traffic ver sle broadcast -> en .255
+on bloque le traffic vers le broadcast -> en .255
 
 **FW-01:**
 
