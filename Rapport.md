@@ -99,7 +99,7 @@ La place du VPN est définie sur le FW-01 pour des raisons logiques de sécurit�
 L'entreprise Meditech Belgica souhaite externalisé le mail sur office365 sans doute par facilité pour les utilisateurs et les admins. De ce fait, pas besoin de serveur mail interne/externe. Les ports d'envoi et de réception des mails doivent tout de même être ouvert au niveau des firewall.
 
 ### NAT
-on ouvre la NAT pour le serveur WEB et la base de donnée. Le port 777 est aussi ouvert pour autoriser le VPN depuis l'extérieur.
+on ouvre la NAT pour le serveur WEB et database. Le port 777 est aussi ouvert pour autoriser le VPN depuis l'extérieur.
 
 ## Fichiers de configuration
 <details>
