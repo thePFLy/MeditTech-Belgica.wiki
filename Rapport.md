@@ -8,7 +8,7 @@
 
 ## Topologie (schéma logique)
 
-![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/997bc870-4748-4827-bb6d-9edf031a5838)
+![g66](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/31f47de7-3a16-42a5-acda-93de446ca4dc)
 
 ## Topologie physique
 
