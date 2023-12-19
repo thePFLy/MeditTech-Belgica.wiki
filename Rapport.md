@@ -10,6 +10,11 @@
 
 ![g66](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/31f47de7-3a16-42a5-acda-93de446ca4dc)
 
+Diagramme de flux
+
+![flow_chart](https://github.com/thePFLy/MeditTech-Belgica/assets/44191284/e04d2b4c-e982-4d42-96bb-570b364531df)
+
+
 ## Topologie physique
 
 ![image](https://github.com/thePFLy/MeditTech-Belgica/assets/92318644/a4b34f1c-446d-4efc-b76b-590600a1008d)
