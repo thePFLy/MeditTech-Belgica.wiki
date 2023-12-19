@@ -4,7 +4,7 @@
 - Gendebien Jonas
 - Meire Julien
 - Moers Simon
-- Montalto Logan
+- Montalto Logan -  absent
 
 ## Topologie (schéma logique)
 
